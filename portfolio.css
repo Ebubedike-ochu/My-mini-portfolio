@@ -1,6 +1,3 @@
-* {
-  box-sizing: border-box;
-}
 
 body {
   margin: 0;
@@ -10,43 +7,39 @@ body {
 }
 
 .navbar {
-  background-color: #333;
-  padding: 1rem;
   display: flex;
+  padding: 15px 20px;
   justify-content: space-between;
   align-items: center;
   background-color: #222;
-  padding: 1rem 2rem;
   color: white;
-  height: 80px;
-  
+  flex-wrap: wrap;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 25px; /* spacing in between links */
-  margin: 0;
+  gap: 30px; /* spacing in between links */
   padding: 0;
+  margin: 0;
+
 }
 
-.nav-links li {
-  margin: 0 15px;
-}
-
-.nav-links a {
-  color: white;
+.nav-links li a {
+  transition: color 0.3s;
   text-decoration: none;
   font-weight: bold;
+  color: white;
+
 }
 
-.nav-links a:hover {
-  color: #ffcc00;
+.nav-links li a:hover {
+   color: #f39c12;
 }
 
 .navbar .logo img {
   width: 100%;
-  height: 100px; /* Adjust based on your design */
+  height: 120px; /* Adjust based on your design */
   object-fit: contain;
 }
 
@@ -54,47 +47,29 @@ body {
 .toggle {
   display: none;
   font-size: 1.5rem;
-  background: none;
-  border: none;
-  color: white;
   z-index: 9999;
   cursor: pointer;
+  border: none;
+  background: none;
+  color: #fff;
 }
 
-/* Responsive style */
-@media (max-width: 768px) {
-    .navbar {
-    position: relative; /* anchor for absolute/fixed menus */
-  }
+.nav-links.collapsed {
+      flex-direction: column;
+      width: 100%;
+      background: #333;
+      padding: 10px 0;
+    }
 
-  .nav-links {
-    position: absolute;          /* stays attached to viewport */
-    top: 80px;                /* same as .navbar height */
-    left: 0;
-    right: 0;
-    background: #222;
-    flex-direction: column;
-    gap: 1rem;
-    display: none;            /* hidden by default */
-    padding: 1rem;            /* reduced padding */
-    box-sizing: border-box;   /* padding doesn't cause overflow */
-    z-index: 1000;            /* sits above page content */
-  }
-  
-  .nav-links.active {
-    display: flex;
-  }
-  .toggle {
-    display: block;
-    margin-left: auto;
-  }
-  
-}
+.nav-links.collapsed li {
+      padding: 10px 20px;
+    }
+
 
 /* Hero background */
 .hero {
   background: url("./photos/ebube.jpg") no-repeat center center/cover;
-  height: 50rem; /* full screen height */
+  height: 55rem; /* full screen height */
   display: flex;
   background-position: center;
   justify-content: center;
@@ -146,20 +121,25 @@ body {
 
 .container {
       display: flex;
-      height: auto;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+
     }
 
     
     .form-section {
-      flex: 0 0 30%; /* Fixed at 30% */
+       flex: 1 1 300px; /* Minimum width of 300px, grows as needed */
       background: #f4f4f4;
       padding: 20px;
       box-shadow: 2px 0 5px rgba(0,0,0,0.1);
       text-align: center;
+      
+
     }
 
     .content-section {
-      flex: 70% 0 0; /* Fixed at 70% */
+      flex: 2 1 400px; /* Minimum width of 400px, grows more than form */
       background: #fff;
       padding: 20px;
     }
@@ -173,7 +153,7 @@ body {
       text-align: center;
     }
 
-     input  {
+     input, textarea {
       padding: 15px;
       margin-bottom: 15px;
       border: 1px solid #ccc;
@@ -197,15 +177,7 @@ body {
   background: black;
   color: white;
 }
-    /* Responsive second section */
-    @media (max-width: 768px) {
-       .container {
-        flex-direction: column;
-       }
-       h2 {
-        text-align: center;
-       }
-    }
+   
 
 /* styling third section */
     .my-Projects {
@@ -216,45 +188,37 @@ body {
     }
 
     .title {
-      flex: 1 1 25%; /* takes 25% on large screens */
+      flex: 1 1 100%; /* takes 25% on large screens */
       font-size: 2.5rem;
       font-weight: bold;
     }
 
-    .services {
+    .projects {
       flex: 1 1 70%; /* takes 70% on large screens */
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 30px;
     }
 
-    .service {
+    .project {
       background-color: #24272b;
       padding: 20px;
       border-radius: 8px;
     }
 
-    .service h3 {
+    .project h3 {
       margin-top: 0;
       font-size: 1.2rem;
     }
 
-    .service p {
+    .project p {
       margin-top: 10px;
       font-size: 0.95rem;
       line-height: 1.5;
       color: #ccc;
     }
 
-    /* Responsive tweak */
-    @media (max-width: 768px) {
-      .my-Projects {
-        flex-direction: column;
-      }
-      .title {
-        text-align: center;
-      }
-    }
+    
 
     /* styling h3 */
     h3 {
@@ -262,27 +226,28 @@ body {
     }
 
     /* styling footer */
-    footer {
+  footer {
   background: #24272b;
   color: #ccc;
-  padding: 20px;
+  padding: 50px;
+  height: auto;
 }
 
 .footer-container {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 15px;
-  padding: 0 30px;
+  
+  padding: 0 50px;
 }
 
 .footer-column h3 {
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
 
 .footer-bottom {
   text-align: center;
-  margin-top: 20px;
+  margin-top: 200px;
   font-size: 0.9rem;
   color: #888;
 }

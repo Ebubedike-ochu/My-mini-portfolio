@@ -11,20 +11,22 @@
       <nav class="navbar">
         <div class="logo">
             <img src="./photos/ochux.png"></div>
-            <!--toggle button-->
-        <button class="toggle" aria-label="Toggle menu">&#9776</button>
+        
         <!--Navigation link-->
-    <ul class="nav-links">
+     <button class="toggle" id="toggleBtn">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+
       <li><a href="#">Home</a></li>
       <li><a href="#">About</a></li>
       <li><a href="#">Services</a></li>
       <li><a href="#">Contact</a></li>
     </ul>
+    <div class="toggle">&#9776;</div>
   </nav>
 <!--section -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Ebubedike C. Ochu</h1>
+      <h1 >Ebubedike C. Ochu</h1>
       <h4>
         Coming from the Art space, i never really rated Engineers but having experienced how logical those folks think; you just have to elevate their rate.
       </h4>
@@ -41,32 +43,32 @@
     <div class="title">MY-Projects</div>
     
     
-    <div class="services">
-      <div class="service">
+    <div id="projects" class="projects">
+      <div class="project">
         <h3>Contact List Manager</h3>
         <p>An Application that allows users to store, view, search, update, and delete contact information..</p>
       </div>
       
-      <div class="service">
+      <div class="project">
         <h3>Ajo contribution system </h3>
         <p>Make them see! I create visual smorgasbords of color and images made larger than life.</p>
       </div>
       
-      <div class="service">
+      <div class="project">
         <h3>Registration System</h3>
         <p>This is a Trainee Registration System that takes & displays information of multiple trainees.
 </p>
       </div>
       
-      <div class="service">
+      <div class="project">
         <h3>Task-Schedular</h3>
         <p>An Application that schedules and assigns task. </p>
       </div>
-       <div class="service">
+       <div class="project">
         <h3>Age-Checker</h3>
         <p>An Application that checks user age before granting access or denying user access. </p>
       </div>
-       <div class="service">
+       <div class="project">
         <h3>Phonebook-CSV</h3>
         <p>This allows users to manage contact information and store it in a .csv file.</p>
       </div>
@@ -76,12 +78,13 @@
     </div>
 <!-- Left 30% form section -->
     <div class="form-section">
-      <h2>Sign Up</h2>
+      <h2>Contact Form</h2>
       <form id="signupForm">
-        <input type="text" placeholder="Your Name" required>
+        <input type="text" id="name" placeholder="Your Name" required>
         <input type="email" id="email" placeholder="Your Email" required>
+       <textarea id="message" placeholder="Your message..." required></textarea>
         <button class="form-button" type="submit">Submit</button>
-          <p id="error-message" style="color: red; margin-top: 5px;"></p>
+          <p id="feedback" style="color: red; margin-top: 5px;"></p>
       </form>
 
     </div>
@@ -90,14 +93,16 @@
     <footer>
        <div class="footer-container">
         <div class="footer-column">
-        <h3>About</h3>
-        <p>Ebubedike Ochu is a graduate accountant, a natural storyteller, and an aspiring developer<br> with a passion for bridging the worlds of logic and creativity.</p>
+        <h3 id="about">About</h3>
+        <p>I’m Ebubedike Ochu — a graduate accountant, natural storyteller, and aspiring developer <br> with a mind for numbers and a heart for creativity.I thrive where logic meets imagination,<br>  turning data into stories and code into canvases. For me, every challenge is both a puzzle <br> to solve and a story waiting to be told.</p>
     </div>
     <div class="footer-column">
-      <h3>Contact</h3>
+      <h3 id="contact">Contact</h3>
       <p>Email: chidiebube404@email.com</p>
       <p>Phone: +234 806304704</p>
     </div>
+    <div class="logo">
+            <img style="width: 100px;" src="./photos/ochux.png"></div>
   </div>
   <p class="footer-bottom">© 2025 MyPortfolio. All rights reserved.</p>
 </footer>

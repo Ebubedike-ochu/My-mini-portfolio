@@ -1,28 +1,72 @@
 // Navigation taggle
-const toggle = document.querySelector('.toggle');
-const navLinks = document.querySelector('.nav-links');
+    const toggleBtn = document.getElementById("toggleBtn");
+    const navLinks = document.getElementById("navLinks");
 
-toggle.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-});
+
+
+    // Check screen size and update navbar
+    function handleResize() {
+      if (window.innerWidth <= 768) {
+        toggleBtn.style.display = "block";
+        navLinks.classList.add("collapsed");
+        navLinks.style.display = "none";
+      } else {
+        toggleBtn.style.display = "none";
+        navLinks.classList.remove("collapsed");
+        navLinks.style.display = "flex";
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (navLinks.style.display === "none") {
+        navLinks.style.display = "flex";
+      } else {
+        navLinks.style.display = "none";
+      }
+    });
+
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("load", handleResize);
+
+
 
 // form email validation
- const signupForm = document.getElementById("signupForm");
-  const emailInput = document.getElementById("email");
-  const errorMessage = document.getElementById("error-message");
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // prevent default form submit
 
-  signupForm.addEventListener("submit", function (e) {
-    e.preventDefault(); // prevent immediate submission
-    const email = emailInput.value.trim();
-    
-    // simple regex pattern for emails
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let nameField = document.getElementById("name");
+    let emailField = document.getElementById("email");
+    let messageField = document.getElementById("message");
+    let feedback = document.getElementById("feedback");
 
-    if (!emailPattern.test(email)) {
-      errorMessage.textContent = "❌ Please enter a valid email address.";
+    let name = nameField.value.trim();
+    let email = emailField.value.trim();
+    let msg = messageField.value.trim();
+
+    // Email validation regex
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name === "") {
+      feedback.textContent = "❌ Please enter your name.";
+      feedback.style.color = "red";
+    } else if (!emailPattern.test(email)) {
+      feedback.textContent = "❌ Please enter a valid email address.";
+      feedback.style.color = "red";
+    } else if (msg === "") {
+      feedback.textContent = "❌ Please enter your message.";
+      feedback.style.color = "red";
     } else {
-      errorMessage.textContent = "";
-      alert("✅ Email is valid: " + email);
-      // signupForm.submit(); // uncomment this to allow real submission
+      feedback.textContent = "✅ Success! Your message has been submitted.";
+      feedback.style.color = "green";
+
+      // Clear fields
+      nameField.value = "";
+      emailField.value = "";
+      messageField.value = "";
+
+      // Hide message after 3 seconds
+      setTimeout(() => {
+        feedback.textContent = "";
+      }, 3000);
     }
   });
